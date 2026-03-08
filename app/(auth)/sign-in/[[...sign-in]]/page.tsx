@@ -20,74 +20,106 @@ export default function SignInForm() {
       />
       {/* Overlay */}
 
-      {/* Main Panel */}
-      <div className='relative z-10 bg-white/20 backdrop-blur-xl rounded-2xl shadow-2xl m-4 px-6 py-12 sm:px-8 sm:py-10 space-y-9 w-full max-w-xl'>
+     {/* Main Panel */}
+<div className="relative z-10 bg-white/20 backdrop-blur-xl rounded-2xl shadow-2xl m-4 px-6 py-12 sm:px-8 sm:py-10 space-y-10 w-full max-w-xl">
 
-        {/* Header */}
-        <div className='text-center space-y-4'>
-          <div className="flex justify-center">
-            <h1 className="text-2xl font-bold font-geom tracking-tight text-blue-900">RepoLens</h1>
-          </div>
-          <div className="flex justify-center items-center">
-            <p className="text-md text-blue-800 flex items-center gap-1">
-              Welcome back ✨
+  {/* Header */}
+  <div className="text-center space-y-4">
+    <h1 className="text-2xl  font-geom tracking-tight text-blue-900">
+      RepoLens
+    </h1>
 
-              <span className="inline-flex items-center">
-                <RotatingText
-                  texts={[
-                    "developer",
-                    "builder",
-                    "creator",
-                    "vibe coder",
-                    "contributer",
-                    "innovator",
-                    "engineer",
-                  ]}
-                  mainClassName="inline-flex text-xl text-white font-courgette font-bold overflow-hidden"
-                  staggerFrom="last"
-                  initial={{ y: "100%" }}
-                  animate={{ y: 0 }}
-                  exit={{ y: "-120%" }}
-                  staggerDuration={0.065}
-                  splitLevelClassName="overflow-hidden"
-                  transition={{ type: "spring", damping: 60, stiffness: 600 }}
-                  rotationInterval={3000}
-                />
-              </span>
-            </p>
-          </div>
-        </div>
-
-        {/* GitHub Button */}
-        <div className='grid grid-cols-1'>
-          <Button
-            type="button"
-            className="w-full h-12 bg-white/70 hover:bg-blue-700/60 text-blue-900 font-semibold rounded-lg flex items-center justify-center gap-2 transition-all duration-200 disabled:opacity-50"
-          >
-            Continue with GitHub
-          </Button>
-        </div>
-
-      
-        {/* Clerk Captcha */}
-        <div
-          id="clerk-captcha"
-          data-cl-theme="auto"
-          data-cl-size="normal"
-          data-cl-language="auto"
+    <p className="text-md text-blue-800 flex justify-center items-center gap-1">
+      Welcome back ✨
+      <span className="inline-flex items-center">
+        <RotatingText
+          texts={[
+            "developer",
+            "builder",
+            "creator",
+            "vibe coder",
+            "contributor",
+            "innovator",
+            "engineer",
+          ]}
+          mainClassName="inline-flex text-xl text-white font-courgette font-bold overflow-hidden"
+          staggerFrom="last"
+          initial={{ y: "100%" }}
+          animate={{ y: 0 }}
+          exit={{ y: "-120%" }}
+          staggerDuration={0.065}
+          splitLevelClassName="overflow-hidden"
+          transition={{ type: "spring", damping: 60, stiffness: 600 }}
+          rotationInterval={3000}
         />
+      </span>
+    </p>
+  </div>
 
-        {/* Footer Text */}
-        <p className="pt-1 text-center font-light text-sm text-blue-800">
-          Be part of the{" "}
-          <span className='font-semibold underline cursor-pointer text-blue-900'>
-            <a href="/">RepoLens</a>
-          </span>
-          {" "}community
-        </p>
+  {/* Form */}
+  <form className="max-w-sm mx-auto space-y-6">
 
-      </div>
 
+  {/* GitHub Username */}
+    <div className="relative">
+      <label
+        htmlFor="githubUsername"
+        className="absolute -top-2 left-3 flex items-center gap-1 rounded-2xl backdrop-blur px-2 text-sm font-medium text-gray-800"
+      >
+        <GitHubIcon />
+        GitHub username
+      </label>
+
+      <input
+        id="githubUsername"
+        name="githubUsername"
+        type="text"
+        placeholder="e.g. torvalds
+"
+        className="w-full rounded-md border border-gray-300 bg-white/70 p-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+        required
+      />
+    </div>
+    {/* Stage Name */}
+    <div className="relative">
+      <label
+        htmlFor="stageName"
+        className="absolute -top-2 left-3 backdrop-blur rounded-2xl px-2 text-sm font-medium text-gray-800"
+      >
+        Stage Name
+      </label>
+
+      <input
+        id="stageName"
+        name="stageName"
+        type="text"
+        placeholder="e.g. codewizard"
+        className="w-full rounded-md border border-gray-300 bg-white/70 p-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+        required
+      />
+    </div>
+
+  
+
+    <button
+      type="submit"
+      className="w-full flex items-center justify-center rounded-md bg-black text-white font-medium transition hover:bg-sky-700"
+    >
+      Countinue <span className='mt-1 ml-2 p-2'>▶︎</span>  
+    </button>
+
+  </form>
+
+  {/* Footer */}
+  <p className="text-center text-sm font-light text-blue-800">
+    Be part of the{" "}
+    <span className="font-semibold underline cursor-pointer text-blue-900">
+      <a href="/">RepoLens</a>
+    </span>{" "}
+    community
+  </p>
+
+</div>
 
     </div>
   );
