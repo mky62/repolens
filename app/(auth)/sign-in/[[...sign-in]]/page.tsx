@@ -8,7 +8,6 @@ export default function SignInForm() {
    return (
     <div
       className="relative w-full h-screen overflow-hidden flex items-center justify-center"
-
     >
 
       <Image
@@ -64,25 +63,12 @@ export default function SignInForm() {
           <Button
             type="button"
             className="w-full h-12 bg-white/70 hover:bg-blue-700/60 text-blue-900 font-semibold rounded-lg flex items-center justify-center gap-2 transition-all duration-200 disabled:opacity-50"
-            onClick={() => handleOAuth("github")}
-            disabled={!!oauthLoading}
           >
-            {oauthLoading === "github" ? (
-              <LoaderCircle className="w-5 h-5 animate-spin" />
-            ) : (
-              <GitHubIcon />
-            )}
             Continue with GitHub
           </Button>
         </div>
 
-        {error && (
-          <Alert variant="destructive">
-            <AlertCircle className="h-4 w-4" />
-            <AlertDescription>{error}</AlertDescription>
-          </Alert>
-        )}
-
+      
         {/* Clerk Captcha */}
         <div
           id="clerk-captcha"
