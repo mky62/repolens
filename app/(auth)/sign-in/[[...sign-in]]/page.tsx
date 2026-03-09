@@ -60,7 +60,7 @@ export default function SignInForm() {
   <form className="max-w-sm mx-auto space-y-6">
 
 
-  {/* GitHub Username */}
+  {/* Password */}
     <div className="relative">
       <label
         htmlFor="githubUsername"
@@ -80,7 +80,7 @@ export default function SignInForm() {
         required
       />
     </div>
-    {/* Stage Name */}
+    {/* stage Name */}
     <div className="relative">
       <label
         htmlFor="stageName"
@@ -94,6 +94,25 @@ export default function SignInForm() {
         name="stageName"
         type="text"
         placeholder="e.g. codewizard"
+        className="w-full rounded-md border border-gray-300 bg-white/70 p-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+        required
+      />
+    </div>
+
+    {/* password */}
+     <div className="relative">
+      <label
+        htmlFor="password"
+        className="absolute -top-2 left-3 backdrop-blur rounded-2xl px-2 text-sm font-medium text-gray-800"
+      >
+        Password
+      </label>
+
+      <input
+        id="password"
+        name="password"
+        type="text"
+        placeholder="e.g. password"
         className="w-full rounded-md border border-gray-300 bg-white/70 p-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
         required
       />
