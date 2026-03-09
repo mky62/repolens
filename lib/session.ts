@@ -1,37 +1,10 @@
-// @/app/api/session.ts (or create it in a lib folder)
 "use server"
-
-import { cookies } from "next/headers"
-import { prisma } from "@/lib/prisma"
+import { auth } from "@/lib/auth"
+import { headers } from "next/headers"
 
 export async function getSession() {
-  try {
-    const cookieStore = await cookies()
-    const sessionId = cookieStore.get("session_id")?.value
-
-    if (!sessionId) {
-      return null
-    }
-
-    const session = await prisma.session.findUnique({
-      where: { id: sessionId },
-      include: {
-        user: true
-      }
-    })
-
-    if (!session) {
-      return null
-    }
-
-    // Check if session is expired
-    if (session.expiresAt && new Date(session.expiresAt) < new Date()) {
-      return null
-    }
-
-    return session.user
-  } catch (error) {
-    console.error("Error getting session:", error)
-    return null
-  }
+  const session = await auth.api.getSession({
+    headers: await headers()
+  })
+  return session?.user ?? null
 }

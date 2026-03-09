@@ -47,6 +47,21 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
+ * Model Session
+ * 
+ */
+export type Session = Prisma.SessionModel
+/**
+ * Model Account
+ * 
+ */
+export type Account = Prisma.AccountModel
+/**
+ * Model Verification
+ * 
+ */
+export type Verification = Prisma.VerificationModel
+/**
  * Model Repo
  * 
  */
@@ -56,8 +71,3 @@ export type Repo = Prisma.RepoModel
  * 
  */
 export type QrCode = Prisma.QrCodeModel
-/**
- * Model Session
- * 
- */
-export type Session = Prisma.SessionModel

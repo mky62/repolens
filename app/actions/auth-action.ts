@@ -1,73 +1,95 @@
 "use server"
 
-import argon2 from "argon2"
-import { z } from 'zod'
 import { redirect } from "next/navigation"
+import { cookies, headers } from "next/headers"
+import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { signinSchema } from "@/lib/schemas"
+import { z } from "zod"
 
 export async function handleAuth(formData: FormData) {
-
   const raw = {
-    username: formData.get("username"),
-    gitusername: formData.get("gitusername"),
-    password: formData.get("password")
+    username: formData.get("username") as string,
+    gitusername: formData.get("gitusername") as string,
+    password: formData.get("password") as string,
   }
 
   const parsed = signinSchema.safeParse(raw)
 
-    if (!parsed.success) {
-
+  if (!parsed.success) {
     const tree = z.treeifyError(parsed.error)
-
     return {
       errors: {
-        username: tree.properties?.username?.errors ?? [],
-        gitusername: tree.properties?.gitusername?.errors ?? [],
-        password: tree.properties?.password?.errors ?? []
+        username: tree.properties?.username?.errors,
+        gitusername: tree.properties?.gitusername?.errors,
+        password: tree.properties?.password?.errors,
       }
     }
   }
 
+  const { username, password, gitusername } = parsed.data
+  const h = await headers()
 
-  const { username, gitusername, password } = parsed.data
+  // Try sign in first — existing user
+  let signInRes = null
+  try {
+    signInRes = await auth.api.signInUsername({
+      body: { username, password },
+      headers: h,
+    })
+  } catch (e: any) {
+    console.log("Sign in error:", e?.message || e)
+  }
 
-  const usernameLC = username.toLowerCase()
-
-  const existingUser = await prisma.user.findUnique({
-    where: { username: usernameLC }
-  })
-
-  // LOGIN FLOW
-  if (existingUser) {
-
-    const valid = await argon2.verify(
-      existingUser.password,
-      password
-    )
-
-    
-    if (!valid) {
-      return {
-        errors: {
-          password: ["Invalid credentials"]
-        }
-      }
-    }
-
+  if (signInRes) {
     redirect("/dashboard")
   }
 
-  // SIGNUP FLOW
-  const hashedPassword = await argon2.hash(password)
-
-  await prisma.user.create({
-    data: {
-      username: usernameLC,
-      password: hashedPassword,
-      ghusername: gitusername
+  // Sign in failed — try sign up as new user
+  let signUpRes = null
+  try {
+    signUpRes = await auth.api.signUpEmail({
+      body: {
+        username,
+        password,
+        email: `${username}@placeholder.local`,
+        name: username,
+      },
+      headers: h,
+    })
+  } catch (e: any) {
+    console.log("Sign up error:", e?.message || e)
+    return {
+      errors: {
+        username: [e?.message || "Sign up failed"],
+      },
     }
+  }
+
+  if (!signUpRes) {
+    return {
+      errors: {
+        username: ["Sign up failed - no response from server"],
+      },
+    }
+  }
+
+  // Persist gitusername to user record
+  await prisma.user.update({
+    where: { id: signUpRes.user.id },
+    data: { gitusername },
   })
+
+  // Set session cookie from sign up response
+  if (signUpRes.token) {
+    const cookieStore = await cookies()
+    cookieStore.set("better-auth.session_token", signUpRes.token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 60 * 60 * 24 * 7, // 7 days
+    })
+  }
 
   redirect("/dashboard")
 }

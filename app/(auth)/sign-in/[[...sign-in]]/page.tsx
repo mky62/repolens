@@ -18,21 +18,32 @@ export default function SignInForm() {
   const [errors, setErrors] = useState<FormErrors>({})
   const [isLoading, setIsLoading] = useState(false)
 
-  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-
     setIsLoading(true)
     setErrors({})
 
     const formData = new FormData(e.currentTarget)
 
-    const result = await handleAuth(formData)
-
-    if (result?.errors) {
-      setErrors(result.errors)
+    try {
+      const result = await handleAuth(formData)
+      
+      if (result?.errors) {
+        setErrors(result.errors)
+        setIsLoading(false)
+        return
+      }
+      
+      // If no result and no error, redirect was successful
+      // Next.js will handle the redirect from the server action
+    } catch (err) {
+      // Redirect errors are expected from Next.js
+      if (err instanceof Error && err.message?.includes('NEXT_REDIRECT')) {
+        // This is expected - Next.js is handling the redirect
+        return
+      }
+      console.error('Form submission error:', err)
       setIsLoading(false)
-      return
     }
   }
 

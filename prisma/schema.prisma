@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client"
   output   = "../generated/prisma"
@@ -7,98 +8,110 @@ datasource db {
   provider = "postgresql"
 }
 
-// ============================================================================
-// USER MODEL - Main user profile
-// ============================================================================
+// better-auth required models
+
 model User {
-  id            String    @id @default(cuid())
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
-  username     String    @unique @db.VarChar(50)
+  // your custom fields
+  username    String  @unique @db.VarChar(50)
+  gitusername String? @unique @db.VarChar(39)
+  description String? @db.VarChar(500)
+  avatarurl   String? @db.Text
+  stageavatar String? @db.Text
+  socialLinks Json?
 
-  ghusername    String    @unique @db.VarChar(39) // GitHub max username length
+  // relations
+  sessions Session[]
+  accounts Account[]
+  repos    Repo[]
+  qrcodes  QrCode[]
 
-  password      String    
-
-  description   String?   @db.VarChar(500)
-
-  avatarurl     String?   @db.Text
-
-  stageavatar   String?   @db.Text
-  
-  // JSON field for social links
-  // Shape: { twitter?: string, linkedin?: string, github?: string, ... }
-  socialLinks   Json?
-
-  // Relations
-  repos         Repo[]
-  qrcodes       QrCode[]
-
-  sessions      Session[]
-
-  // Timestamps
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  displayUsername String?
 
   @@index([username])
-  @@index([ghusername])
+  @@index([gitusername])
+  @@map("user")
 }
 
-// ============================================================================
-// REPO MODEL - GitHub repositories synced from user account
-// ============================================================================
-model Repo {
-  id            String    @id @default(cuid())
-  
-  // GitHub repo metadata
-  name          String    @db.VarChar(255)
-
-  description   String?   @db.Text
-
-  htmlurl           String?   @db.Text // GitHub repository URL (html_url)
-
-  language      String?   @db.VarChar(50) // Primary language (e.g., "TypeScript", "Python")
-
-  stars         Int       @default(0) // stargazers_count from GitHub
-  
-  forks         Int       @default(0) // forks_count from GitHub
-  
-  // Foreign key to User
-  userId        String
-  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  // Timestamps
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  syncedAt      DateTime  @default(now()) // When this repo was last synced from GitHub
-
-  @@index([userId])
-  @@unique([userId, name]) // Prevent duplicate repos per user
-}
-
-// ============================================================================
-// QRCODE MODEL - QR code images stored in cloud (Cloudinary/S3)
-// ============================================================================
-model QrCode {
-  id            String    @id @default(cuid())
-  imageUrl      String    @db.Text // URL to QR code image in cloud storage
-  
-  // Foreign key to User
-  userId        String
-  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  // Timestamps
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-
-  @@index([userId])
-}
 model Session {
   id        String   @id
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
+  token     String   @unique
   expiresAt DateTime
+  ipAddress String?
+  userAgent String?
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountId             String
+  providerId            String
+  accessToken           String?   @db.Text
+  refreshToken          String?   @db.Text
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  idToken               String?   @db.Text
+  password              String?   @db.Text
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model Repo {
+  id          String   @id @default(cuid())
+  name        String   @db.VarChar(255)
+  description String?  @db.Text
+  htmlurl     String?  @db.Text
+  language    String?  @db.VarChar(50)
+  stars       Int      @default(0)
+  forks       Int      @default(0)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  syncedAt    DateTime @default(now())
+
+  @@unique([userId, name])
+  @@index([userId])
+}
+
+model QrCode {
+  id        String   @id @default(cuid())
+  imageUrl  String   @db.Text
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([userId])
 }
