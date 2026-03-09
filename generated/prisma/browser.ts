@@ -32,3 +32,8 @@ export type Repo = Prisma.RepoModel
  * 
  */
 export type QrCode = Prisma.QrCodeModel
+/**
+ * Model Session
+ * 
+ */
+export type Session = Prisma.SessionModel

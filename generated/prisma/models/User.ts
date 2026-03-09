@@ -26,8 +26,9 @@ export type AggregateUser = {
 
 export type UserMinAggregateOutputType = {
   id: string | null
-  stagename: string | null
+  username: string | null
   ghusername: string | null
+  password: string | null
   description: string | null
   avatarurl: string | null
   stageavatar: string | null
@@ -37,8 +38,9 @@ export type UserMinAggregateOutputType = {
 
 export type UserMaxAggregateOutputType = {
   id: string | null
-  stagename: string | null
+  username: string | null
   ghusername: string | null
+  password: string | null
   description: string | null
   avatarurl: string | null
   stageavatar: string | null
@@ -48,8 +50,9 @@ export type UserMaxAggregateOutputType = {
 
 export type UserCountAggregateOutputType = {
   id: number
-  stagename: number
+  username: number
   ghusername: number
+  password: number
   description: number
   avatarurl: number
   stageavatar: number
@@ -62,8 +65,9 @@ export type UserCountAggregateOutputType = {
 
 export type UserMinAggregateInputType = {
   id?: true
-  stagename?: true
+  username?: true
   ghusername?: true
+  password?: true
   description?: true
   avatarurl?: true
   stageavatar?: true
@@ -73,8 +77,9 @@ export type UserMinAggregateInputType = {
 
 export type UserMaxAggregateInputType = {
   id?: true
-  stagename?: true
+  username?: true
   ghusername?: true
+  password?: true
   description?: true
   avatarurl?: true
   stageavatar?: true
@@ -84,8 +89,9 @@ export type UserMaxAggregateInputType = {
 
 export type UserCountAggregateInputType = {
   id?: true
-  stagename?: true
+  username?: true
   ghusername?: true
+  password?: true
   description?: true
   avatarurl?: true
   stageavatar?: true
@@ -169,8 +175,9 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type UserGroupByOutputType = {
   id: string
-  stagename: string
+  username: string
   ghusername: string
+  password: string
   description: string | null
   avatarurl: string | null
   stageavatar: string | null
@@ -202,8 +209,9 @@ export type UserWhereInput = {
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   id?: Prisma.StringFilter<"User"> | string
-  stagename?: Prisma.StringFilter<"User"> | string
+  username?: Prisma.StringFilter<"User"> | string
   ghusername?: Prisma.StringFilter<"User"> | string
+  password?: Prisma.StringFilter<"User"> | string
   description?: Prisma.StringNullableFilter<"User"> | string | null
   avatarurl?: Prisma.StringNullableFilter<"User"> | string | null
   stageavatar?: Prisma.StringNullableFilter<"User"> | string | null
@@ -212,12 +220,14 @@ export type UserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   repos?: Prisma.RepoListRelationFilter
   qrcodes?: Prisma.QrCodeListRelationFilter
+  sessions?: Prisma.SessionListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  stagename?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   ghusername?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarurl?: Prisma.SortOrderInput | Prisma.SortOrder
   stageavatar?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -226,15 +236,17 @@ export type UserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   repos?: Prisma.RepoOrderByRelationAggregateInput
   qrcodes?: Prisma.QrCodeOrderByRelationAggregateInput
+  sessions?: Prisma.SessionOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  stagename?: string
+  username?: string
   ghusername?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
+  password?: Prisma.StringFilter<"User"> | string
   description?: Prisma.StringNullableFilter<"User"> | string | null
   avatarurl?: Prisma.StringNullableFilter<"User"> | string | null
   stageavatar?: Prisma.StringNullableFilter<"User"> | string | null
@@ -243,12 +255,14 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   repos?: Prisma.RepoListRelationFilter
   qrcodes?: Prisma.QrCodeListRelationFilter
-}, "id" | "stagename" | "ghusername">
+  sessions?: Prisma.SessionListRelationFilter
+}, "id" | "username" | "ghusername">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  stagename?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   ghusername?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   avatarurl?: Prisma.SortOrderInput | Prisma.SortOrder
   stageavatar?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -265,8 +279,9 @@ export type UserScalarWhereWithAggregatesInput = {
   OR?: Prisma.UserScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"User"> | string
-  stagename?: Prisma.StringWithAggregatesFilter<"User"> | string
+  username?: Prisma.StringWithAggregatesFilter<"User"> | string
   ghusername?: Prisma.StringWithAggregatesFilter<"User"> | string
+  password?: Prisma.StringWithAggregatesFilter<"User"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   avatarurl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   stageavatar?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
@@ -277,8 +292,9 @@ export type UserScalarWhereWithAggregatesInput = {
 
 export type UserCreateInput = {
   id?: string
-  stagename: string
+  username: string
   ghusername: string
+  password: string
   description?: string | null
   avatarurl?: string | null
   stageavatar?: string | null
@@ -287,12 +303,14 @@ export type UserCreateInput = {
   updatedAt?: Date | string
   repos?: Prisma.RepoCreateNestedManyWithoutUserInput
   qrcodes?: Prisma.QrCodeCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
   id?: string
-  stagename: string
+  username: string
   ghusername: string
+  password: string
   description?: string | null
   avatarurl?: string | null
   stageavatar?: string | null
@@ -301,12 +319,14 @@ export type UserUncheckedCreateInput = {
   updatedAt?: Date | string
   repos?: Prisma.RepoUncheckedCreateNestedManyWithoutUserInput
   qrcodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stagename?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   ghusername?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stageavatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -315,12 +335,14 @@ export type UserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   repos?: Prisma.RepoUpdateManyWithoutUserNestedInput
   qrcodes?: Prisma.QrCodeUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stagename?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   ghusername?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stageavatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -329,12 +351,14 @@ export type UserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   repos?: Prisma.RepoUncheckedUpdateManyWithoutUserNestedInput
   qrcodes?: Prisma.QrCodeUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
   id?: string
-  stagename: string
+  username: string
   ghusername: string
+  password: string
   description?: string | null
   avatarurl?: string | null
   stageavatar?: string | null
@@ -345,8 +369,9 @@ export type UserCreateManyInput = {
 
 export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stagename?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   ghusername?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stageavatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -357,8 +382,9 @@ export type UserUpdateManyMutationInput = {
 
 export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stagename?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   ghusername?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stageavatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -369,8 +395,9 @@ export type UserUncheckedUpdateManyInput = {
 
 export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  stagename?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   ghusername?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   description?: Prisma.SortOrder
   avatarurl?: Prisma.SortOrder
   stageavatar?: Prisma.SortOrder
@@ -381,8 +408,9 @@ export type UserCountOrderByAggregateInput = {
 
 export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  stagename?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   ghusername?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   description?: Prisma.SortOrder
   avatarurl?: Prisma.SortOrder
   stageavatar?: Prisma.SortOrder
@@ -392,8 +420,9 @@ export type UserMaxOrderByAggregateInput = {
 
 export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  stagename?: Prisma.SortOrder
+  username?: Prisma.SortOrder
   ghusername?: Prisma.SortOrder
+  password?: Prisma.SortOrder
   description?: Prisma.SortOrder
   avatarurl?: Prisma.SortOrder
   stageavatar?: Prisma.SortOrder
@@ -446,10 +475,25 @@ export type UserUpdateOneRequiredWithoutQrcodesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutQrcodesInput, Prisma.UserUpdateWithoutQrcodesInput>, Prisma.UserUncheckedUpdateWithoutQrcodesInput>
 }
 
+export type UserCreateNestedOneWithoutSessionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSessionsInput
+  upsert?: Prisma.UserUpsertWithoutSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSessionsInput, Prisma.UserUpdateWithoutSessionsInput>, Prisma.UserUncheckedUpdateWithoutSessionsInput>
+}
+
 export type UserCreateWithoutReposInput = {
   id?: string
-  stagename: string
+  username: string
   ghusername: string
+  password: string
   description?: string | null
   avatarurl?: string | null
   stageavatar?: string | null
@@ -457,12 +501,14 @@ export type UserCreateWithoutReposInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   qrcodes?: Prisma.QrCodeCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReposInput = {
   id?: string
-  stagename: string
+  username: string
   ghusername: string
+  password: string
   description?: string | null
   avatarurl?: string | null
   stageavatar?: string | null
@@ -470,6 +516,7 @@ export type UserUncheckedCreateWithoutReposInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   qrcodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReposInput = {
@@ -490,8 +537,9 @@ export type UserUpdateToOneWithWhereWithoutReposInput = {
 
 export type UserUpdateWithoutReposInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stagename?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   ghusername?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stageavatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -499,12 +547,14 @@ export type UserUpdateWithoutReposInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   qrcodes?: Prisma.QrCodeUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReposInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stagename?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   ghusername?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stageavatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -512,12 +562,14 @@ export type UserUncheckedUpdateWithoutReposInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   qrcodes?: Prisma.QrCodeUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutQrcodesInput = {
   id?: string
-  stagename: string
+  username: string
   ghusername: string
+  password: string
   description?: string | null
   avatarurl?: string | null
   stageavatar?: string | null
@@ -525,12 +577,14 @@ export type UserCreateWithoutQrcodesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   repos?: Prisma.RepoCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutQrcodesInput = {
   id?: string
-  stagename: string
+  username: string
   ghusername: string
+  password: string
   description?: string | null
   avatarurl?: string | null
   stageavatar?: string | null
@@ -538,6 +592,7 @@ export type UserUncheckedCreateWithoutQrcodesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   repos?: Prisma.RepoUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutQrcodesInput = {
@@ -558,8 +613,9 @@ export type UserUpdateToOneWithWhereWithoutQrcodesInput = {
 
 export type UserUpdateWithoutQrcodesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stagename?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   ghusername?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stageavatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -567,12 +623,14 @@ export type UserUpdateWithoutQrcodesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   repos?: Prisma.RepoUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutQrcodesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  stagename?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   ghusername?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   avatarurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stageavatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -580,6 +638,83 @@ export type UserUncheckedUpdateWithoutQrcodesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   repos?: Prisma.RepoUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSessionsInput = {
+  id?: string
+  username: string
+  ghusername: string
+  password: string
+  description?: string | null
+  avatarurl?: string | null
+  stageavatar?: string | null
+  socialLinks?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  repos?: Prisma.RepoCreateNestedManyWithoutUserInput
+  qrcodes?: Prisma.QrCodeCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSessionsInput = {
+  id?: string
+  username: string
+  ghusername: string
+  password: string
+  description?: string | null
+  avatarurl?: string | null
+  stageavatar?: string | null
+  socialLinks?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  repos?: Prisma.RepoUncheckedCreateNestedManyWithoutUserInput
+  qrcodes?: Prisma.QrCodeUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSessionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+}
+
+export type UserUpsertWithoutSessionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSessionsInput, Prisma.UserUncheckedUpdateWithoutSessionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSessionsInput, Prisma.UserUncheckedCreateWithoutSessionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSessionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSessionsInput, Prisma.UserUncheckedUpdateWithoutSessionsInput>
+}
+
+export type UserUpdateWithoutSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  ghusername?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stageavatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialLinks?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  repos?: Prisma.RepoUpdateManyWithoutUserNestedInput
+  qrcodes?: Prisma.QrCodeUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  ghusername?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stageavatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  socialLinks?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  repos?: Prisma.RepoUncheckedUpdateManyWithoutUserNestedInput
+  qrcodes?: Prisma.QrCodeUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -590,11 +725,13 @@ export type UserUncheckedUpdateWithoutQrcodesInput = {
 export type UserCountOutputType = {
   repos: number
   qrcodes: number
+  sessions: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   repos?: boolean | UserCountOutputTypeCountReposArgs
   qrcodes?: boolean | UserCountOutputTypeCountQrcodesArgs
+  sessions?: boolean | UserCountOutputTypeCountSessionsArgs
 }
 
 /**
@@ -621,11 +758,19 @@ export type UserCountOutputTypeCountQrcodesArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.QrCodeWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SessionWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  stagename?: boolean
+  username?: boolean
   ghusername?: boolean
+  password?: boolean
   description?: boolean
   avatarurl?: boolean
   stageavatar?: boolean
@@ -634,13 +779,15 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   repos?: boolean | Prisma.User$reposArgs<ExtArgs>
   qrcodes?: boolean | Prisma.User$qrcodesArgs<ExtArgs>
+  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  stagename?: boolean
+  username?: boolean
   ghusername?: boolean
+  password?: boolean
   description?: boolean
   avatarurl?: boolean
   stageavatar?: boolean
@@ -651,8 +798,9 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  stagename?: boolean
+  username?: boolean
   ghusername?: boolean
+  password?: boolean
   description?: boolean
   avatarurl?: boolean
   stageavatar?: boolean
@@ -663,8 +811,9 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 
 export type UserSelectScalar = {
   id?: boolean
-  stagename?: boolean
+  username?: boolean
   ghusername?: boolean
+  password?: boolean
   description?: boolean
   avatarurl?: boolean
   stageavatar?: boolean
@@ -673,10 +822,11 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "stagename" | "ghusername" | "description" | "avatarurl" | "stageavatar" | "socialLinks" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "ghusername" | "password" | "description" | "avatarurl" | "stageavatar" | "socialLinks" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   repos?: boolean | Prisma.User$reposArgs<ExtArgs>
   qrcodes?: boolean | Prisma.User$qrcodesArgs<ExtArgs>
+  sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -687,11 +837,13 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     repos: Prisma.$RepoPayload<ExtArgs>[]
     qrcodes: Prisma.$QrCodePayload<ExtArgs>[]
+    sessions: Prisma.$SessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    stagename: string
+    username: string
     ghusername: string
+    password: string
     description: string | null
     avatarurl: string | null
     stageavatar: string | null
@@ -1094,6 +1246,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   repos<T extends Prisma.User$reposArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reposArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RepoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   qrcodes<T extends Prisma.User$qrcodesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$qrcodesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QrCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1124,8 +1277,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
-  readonly stagename: Prisma.FieldRef<"User", 'String'>
+  readonly username: Prisma.FieldRef<"User", 'String'>
   readonly ghusername: Prisma.FieldRef<"User", 'String'>
+  readonly password: Prisma.FieldRef<"User", 'String'>
   readonly description: Prisma.FieldRef<"User", 'String'>
   readonly avatarurl: Prisma.FieldRef<"User", 'String'>
   readonly stageavatar: Prisma.FieldRef<"User", 'String'>
@@ -1565,6 +1719,30 @@ export type User$qrcodesArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.QrCodeScalarFieldEnum | Prisma.QrCodeScalarFieldEnum[]
+}
+
+/**
+ * User.sessions
+ */
+export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Session
+   */
+  select?: Prisma.SessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Session
+   */
+  omit?: Prisma.SessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SessionInclude<ExtArgs> | null
+  where?: Prisma.SessionWhereInput
+  orderBy?: Prisma.SessionOrderByWithRelationInput | Prisma.SessionOrderByWithRelationInput[]
+  cursor?: Prisma.SessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
 }
 
 /**

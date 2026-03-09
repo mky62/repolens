@@ -13,9 +13,11 @@ datasource db {
 model User {
   id            String    @id @default(cuid())
 
-  stagename     String    @unique @db.VarChar(50)
+  username     String    @unique @db.VarChar(50)
 
   ghusername    String    @unique @db.VarChar(39) // GitHub max username length
+
+  password      String    
 
   description   String?   @db.VarChar(500)
 
@@ -31,11 +33,13 @@ model User {
   repos         Repo[]
   qrcodes       QrCode[]
 
+  sessions      Session[]
+
   // Timestamps
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
-  @@index([stagename])
+  @@index([username])
   @@index([ghusername])
 }
 
@@ -85,6 +89,16 @@ model QrCode {
   // Timestamps
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
+
+  @@index([userId])
+}
+model Session {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  expiresAt DateTime
+  createdAt DateTime @default(now())
 
   @@index([userId])
 }

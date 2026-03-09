@@ -1,15 +1,20 @@
-"use client"
 
 import BgDash from "@/public/signinbg.jpg"
 import Image from "next/image"
-
-
+import { getSession } from "@/lib/session"
+import { redirect } from "next/navigation"
 import QrSection from "./components/QrCode"
 import ProfileGithubSection from "./components/ ProfileGithubSection"
 // import RepoList from "./components/RepoList"
 // import ContributionMap from "./components/ContributionMap"
 
-export default function Page() {
+export default async function DashboardPage() {
+  const session = await getSession()
+
+  if (!session) {
+    redirect("/sign-in")
+  }
+
   return (
     <div className="relative h-screen w-full overflow-hidden">
 
